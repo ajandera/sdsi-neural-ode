@@ -2,7 +2,7 @@
 
 Companion code, Lean 4 formal proofs, and reproducible benchmark logs for:
 
-> **Structure-Preserving Damping for Billion-Scale Neural ODEs: A Lean-4-Verified, Memory-Efficient SDSI Framework on Unified Architectures**  
+> **State-Dependent Stability-Informed Integration for Stiff Large-Scale Neural ODEs**  
 > **Ales Jandera** (ORCID: [0009-0005-6462-7309](https://orcid.org/0009-0005-6462-7309))  
 > Institute of Control and Informatization of Production Processes (URaIVP), Faculty of Mining, Ecology, Process Control and Geotechnologies (FBERG), Technical University of Košice (TUKE), Slovakia.
 
