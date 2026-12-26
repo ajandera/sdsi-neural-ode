@@ -1,0 +1,214 @@
+{
+  "n_sites": 8000000000,
+  "steps": 5,
+  "runs": {
+    "euler": {
+      "solver": "euler",
+      "naive_rk2": false,
+      "n_sites": 8000000000,
+      "steps": 5,
+      "alpha": null,
+      "init_s": 41.800339499954134,
+      "total_s": 34.32209554198198,
+      "step_latency_s": 6.864419108396396,
+      "peak_ram_gb": 12.253544448,
+      "finite": true,
+      "rmse_at_steps": 137.75248568431357,
+      "max_abs_dev_at_steps": 1512.000000000828
+    },
+    "rk2_tiled": {
+      "solver": "rk2",
+      "naive_rk2": false,
+      "n_sites": 8000000000,
+      "steps": 5,
+      "alpha": null,
+      "init_s": 27.743273542029783,
+      "total_s": 59.10920941689983,
+      "step_latency_s": 11.821841883379966,
+      "peak_ram_gb": 16.552165376,
+      "finite": true,
+      "rmse_at_steps": 2544.3180736345516,
+      "max_abs_dev_at_steps": 36095.99999999917
+    },
+    "rk2_untiled": {
+      "solver": "rk2",
+      "naive_rk2": true,
+      "n_sites": 8000000000,
+      "steps": 5,
+      "alpha": null,
+      "init_s": 34.49361883313395,
+      "total_s": 63.020773499971256,
+      "step_latency_s": 12.60415469999425,
+      "peak_ram_gb": 18.8194816,
+      "finite": true,
+      "rmse_at_steps": 2544.3180736345516,
+      "max_abs_dev_at_steps": 36095.99999999917
+    },
+    "sdsi": {
+      "solver": "sdsi",
+      "naive_rk2": false,
+      "n_sites": 8000000000,
+      "steps": 5,
+      "alpha": 1.0,
+      "init_s": 27.526383875170723,
+      "total_s": 56.4756111248862,
+      "step_latency_s": 11.29512222497724,
+      "peak_ram_gb": 16.551919616,
+      "finite": true,
+      "rmse_at_steps": 0.02547528174535494,
+      "max_abs_dev_at_steps": 0.1723369890805898
+    }
+  },
+  "ablation_t100": {
+    "baselines": {
+      "euler": {
+        "t100": {
+          "solver": "euler",
+          "alpha": null,
+          "steps": 100,
+          "div_step": 69,
+          "stable": false,
+          "mean_gamma": null,
+          "rmse": Infinity,
+          "max_abs_dev": Infinity
+        },
+        "t10": {
+          "solver": "euler",
+          "alpha": null,
+          "steps": 10,
+          "div_step": null,
+          "stable": false,
+          "mean_gamma": null,
+          "rmse": 54362.28049063488,
+          "max_abs_dev": 720896.0
+        }
+      },
+      "rk2": {
+        "t100": {
+          "solver": "rk2",
+          "alpha": null,
+          "steps": 100,
+          "div_step": 46,
+          "stable": false,
+          "mean_gamma": null,
+          "rmse": Infinity,
+          "max_abs_dev": Infinity
+        },
+        "t10": {
+          "solver": "rk2",
+          "alpha": null,
+          "steps": 10,
+          "div_step": null,
+          "stable": false,
+          "mean_gamma": null,
+          "rmse": 23767052.13306685,
+          "max_abs_dev": 398458880.0
+        }
+      },
+      "sdsi": {
+        "t100": {
+          "solver": "sdsi",
+          "alpha": 1.0,
+          "steps": 100,
+          "div_step": null,
+          "stable": true,
+          "mean_gamma": 0.17478958651423454,
+          "rmse": 0.027722112410979428,
+          "max_abs_dev": 0.5853341870036548
+        },
+        "t10": {
+          "solver": "sdsi",
+          "alpha": 1.0,
+          "steps": 10,
+          "div_step": null,
+          "stable": true,
+          "mean_gamma": 0.3751687079668045,
+          "rmse": 0.011349003119217632,
+          "max_abs_dev": 0.09838027798459736
+        }
+      }
+    },
+    "ablation": [
+      {
+        "solver": "sdsi",
+        "alpha": 0.0,
+        "steps": 100,
+        "div_step": 69,
+        "stable": false,
+        "mean_gamma": NaN,
+        "rmse": Infinity,
+        "max_abs_dev": Infinity
+      },
+      {
+        "solver": "sdsi",
+        "alpha": 0.25,
+        "steps": 100,
+        "div_step": null,
+        "stable": false,
+        "mean_gamma": 0.34063335999846456,
+        "rmse": 10368.162858833235,
+        "max_abs_dev": 221184.0
+      },
+      {
+        "solver": "sdsi",
+        "alpha": 0.4,
+        "steps": 100,
+        "div_step": null,
+        "stable": true,
+        "mean_gamma": 0.19246669873595237,
+        "rmse": 0.03342872453659872,
+        "max_abs_dev": 0.5853341870036548
+      },
+      {
+        "solver": "sdsi",
+        "alpha": 0.5,
+        "steps": 100,
+        "div_step": null,
+        "stable": true,
+        "mean_gamma": 0.17479523845016956,
+        "rmse": 0.0322915247583823,
+        "max_abs_dev": 0.5853341870036548
+      },
+      {
+        "solver": "sdsi",
+        "alpha": 0.75,
+        "steps": 100,
+        "div_step": null,
+        "stable": true,
+        "mean_gamma": 0.16801741674542428,
+        "rmse": 0.02998340131698448,
+        "max_abs_dev": 0.5853341870036548
+      },
+      {
+        "solver": "sdsi",
+        "alpha": 1.0,
+        "steps": 100,
+        "div_step": null,
+        "stable": true,
+        "mean_gamma": 0.17478958651423454,
+        "rmse": 0.027722112410979428,
+        "max_abs_dev": 0.5853341870036548
+      },
+      {
+        "solver": "sdsi",
+        "alpha": 2.0,
+        "steps": 100,
+        "div_step": null,
+        "stable": true,
+        "mean_gamma": 0.17735246807336807,
+        "rmse": 0.031687539015752025,
+        "max_abs_dev": 0.575805379870225
+      },
+      {
+        "solver": "sdsi",
+        "alpha": 5.0,
+        "steps": 100,
+        "div_step": null,
+        "stable": true,
+        "mean_gamma": 0.13841268941760063,
+        "rmse": 0.09977355435212965,
+        "max_abs_dev": 0.9714398759626874
+      }
+    ]
+  }
+}

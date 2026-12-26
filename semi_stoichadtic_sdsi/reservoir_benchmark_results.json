@@ -1,0 +1,116 @@
+{
+  "lorenz96": {
+    "dim": 40,
+    "forcing": 8.0,
+    "horizon_steps": 3,
+    "train_steps": 2297,
+    "test_steps": 600,
+    "models": {
+      "persistence": {
+        "rmse": 2.6226774549969356,
+        "mae": 1.9920454765164977,
+        "finite": true
+      },
+      "linear_ridge": {
+        "rmse": 2.1091573783676854,
+        "mae": 1.62897225700006,
+        "finite": true
+      },
+      "euler_10000": {
+        "n_nodes": 10000,
+        "finite": false,
+        "lyapunov_max": Infinity,
+        "runtime_s": 0.22108620801009238,
+        "status": "Diverged (NaN/Inf)"
+      },
+      "sdsi_10000": {
+        "n_nodes": 10000,
+        "n_blocks": 100,
+        "rmse": 2.1087361866673437,
+        "mae": 1.6287973744177682,
+        "lyapunov_max": -0.18067942521049124,
+        "finite": true,
+        "runtime_s": 0.3228927501477301
+      },
+      "sdsi_100000": {
+        "n_nodes": 100000,
+        "n_blocks": 250,
+        "rmse": 2.108095098694624,
+        "mae": 1.6285778080388666,
+        "lyapunov_max": -0.17489955034146823,
+        "finite": true,
+        "runtime_s": 0.962392375105992
+      },
+      "sdsi_1000000": {
+        "n_nodes": 1000000,
+        "n_blocks": 500,
+        "rmse": 2.107043422004864,
+        "mae": 1.628058407257841,
+        "lyapunov_max": -0.17489955034146823,
+        "finite": true,
+        "runtime_s": 6.292598375119269
+      }
+    }
+  },
+  "bitcoin": {
+    "n_samples": 2895,
+    "date_start": "2018-02-14",
+    "date_end": "2026-01-21",
+    "train_samples": 2266,
+    "test_samples": 579,
+    "positive_rate_test": 0.5060449050086355,
+    "models": {
+      "linear_baseline": {
+        "dir_accuracy": 0.49740932642487046,
+        "dir_macro_f1": 0.4866035924859454,
+        "dir_brier": 0.25057316718667483,
+        "fng_rmse": 0.060664692684752976,
+        "fng_r2": 0.9276463159138987,
+        "vol_rmse": 0.020369537970020474,
+        "finite": true
+      },
+      "euler_10000": {
+        "n_nodes": 10000,
+        "finite": false,
+        "runtime_s": 0.21747604198753834,
+        "status": "Diverged (NaN/Inf)"
+      },
+      "sdsi_10000": {
+        "n_nodes": 10000,
+        "n_blocks": 100,
+        "dir_accuracy": 0.49568221070811747,
+        "dir_macro_f1": 0.44992061219708995,
+        "dir_brier": 0.25024014651174786,
+        "fng_rmse": 0.059017746053478655,
+        "fng_r2": 0.9315215558928175,
+        "vol_rmse": 0.0197058023374139,
+        "finite": true,
+        "runtime_s": 0.3038807089906186
+      },
+      "sdsi_100000": {
+        "n_nodes": 100000,
+        "n_blocks": 200,
+        "dir_accuracy": 0.49740932642487046,
+        "dir_macro_f1": 0.4535698649240299,
+        "dir_brier": 0.2503117111429029,
+        "fng_rmse": 0.05794046928130057,
+        "fng_r2": 0.9339986737731664,
+        "vol_rmse": 0.019712297777912554,
+        "finite": true,
+        "runtime_s": 1.0181784580927342
+      },
+      "sdsi_1000000": {
+        "n_nodes": 1000000,
+        "n_blocks": 250,
+        "dir_accuracy": 0.49740932642487046,
+        "dir_macro_f1": 0.45472286138700374,
+        "dir_brier": 0.2503284811258,
+        "fng_rmse": 0.05888754763422447,
+        "fng_r2": 0.9318233617482442,
+        "vol_rmse": 0.019366896152349333,
+        "finite": true,
+        "runtime_s": 6.673726332839578
+      }
+    }
+  }
+}

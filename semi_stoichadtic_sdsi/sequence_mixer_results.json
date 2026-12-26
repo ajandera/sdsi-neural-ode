@@ -1,0 +1,81 @@
+{
+  "scaling_cpu_fp32": {
+    "device": "cpu",
+    "batch_size": 4,
+    "d_model": 32,
+    "seeds": [
+      13,
+      31,
+      53
+    ],
+    "results": {
+      "48": {
+        "sdsi_fwd_p50_ms": 1.4330418780446053,
+        "transformer_fwd_p50_ms": 0.5120420828461647,
+        "fwd_speedup_vs_transformer": 0.35731131845557046,
+        "sdsi_train_step_ms": 7.679749978706241,
+        "transformer_train_step_ms": 2.6849170681089163,
+        "train_speedup_vs_transformer": 0.34960995807850864
+      },
+      "512": {
+        "sdsi_fwd_p50_ms": 13.006291119381785,
+        "transformer_fwd_p50_ms": 3.516125027090311,
+        "fwd_speedup_vs_transformer": 0.2703403295233514,
+        "sdsi_train_step_ms": 135.23837481625378,
+        "transformer_train_step_ms": 11.24687516130507,
+        "train_speedup_vs_transformer": 0.08316334159284315
+      },
+      "2048": {
+        "sdsi_fwd_p50_ms": 47.821916872635484,
+        "transformer_fwd_p50_ms": 17.92449993081391,
+        "fwd_speedup_vs_transformer": 0.3748176799050607,
+        "sdsi_train_step_ms": 583.8365838862956,
+        "transformer_train_step_ms": 56.35916697792709,
+        "train_speedup_vs_transformer": 0.09653243481724547
+      },
+      "8192": {
+        "sdsi_fwd_p50_ms": 192.2124580014497,
+        "transformer_fwd_p50_ms": 174.46516593918204,
+        "fwd_speedup_vs_transformer": 0.9076683569483628,
+        "sdsi_train_step_ms": 3181.174000026658,
+        "transformer_train_step_ms": 445.599083090201,
+        "train_speedup_vs_transformer": 0.14007378505120024
+      },
+      "16384": {
+        "sdsi_fwd_p50_ms": 375.42075011879206,
+        "transformer_fwd_p50_ms": 562.7214580308646,
+        "fwd_speedup_vs_transformer": 1.498908778624533,
+        "sdsi_train_step_ms": 11863.634125096723,
+        "transformer_train_step_ms": 1568.0883747991174,
+        "train_speedup_vs_transformer": 0.1321760565324525
+      }
+    },
+    "layer_params": {
+      "sdsi": 11680,
+      "transformer": 12704
+    }
+  },
+  "tiny_shakespeare_512_cpu_fp32": {
+    "seq_len": 512,
+    "steps": 60,
+    "batch_size": 4,
+    "d_model": 32,
+    "models": {
+      "sdsi": {
+        "params": 290272,
+        "train_time_s": 7.446663708193228,
+        "bytes_per_s": 16501.349438514415,
+        "val_loss": 2.6574253737926483,
+        "val_ppl": 14.259528840364549
+      },
+      "transformer": {
+        "params": 291296,
+        "train_time_s": 0.7767420830205083,
+        "bytes_per_s": 158199.23071781808,
+        "val_loss": 2.788500130176544,
+        "val_ppl": 16.256618695308685
+      }
+    }
+  },
+  "peak_rss_mb": 4271.439872
+}
